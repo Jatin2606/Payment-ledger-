@@ -1,0 +1,29 @@
+services:
+  db:
+    image: postgres:16
+    container_name: payment-ledger-db
+    environment:
+      POSTGRES_DB: payment_ledger
+      POSTGRES_USER: ledger_user
+      POSTGRES_PASSWORD: ledger_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  api:
+    build:
+      context: .
+    container_name: payment-ledger-api
+    depends_on:
+      - db
+    environment:
+      DATABASE_URL: postgresql+psycopg://ledger_user:ledger_password@db:5432/payment_ledger
+      APP_NAME: Payment Ledger Backend
+      API_V1_PREFIX: /api/v1
+    ports:
+      - "8000:8000"
+
+volumes:
+  postgres_data:
+
