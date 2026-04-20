@@ -92,3 +92,74 @@ def test_reject_unbalanced_transaction(client: TestClient) -> None:
     )
 
     assert response.status_code == 422
+
+
+def test_idempotency_key_returns_existing_transaction(client: TestClient) -> None:
+    debit = client.post(
+        "/api/v1/accounts",
+        json={"name": "Idem Cash", "account_type": "asset", "currency": "USD"},
+    )
+    credit = client.post(
+        "/api/v1/accounts",
+        json={"name": "Idem Revenue", "account_type": "revenue", "currency": "USD"},
+    )
+
+    payload = {
+        "reference": "PAY-IDEM-1",
+        "idempotency_key": "idem-key-0001",
+        "description": "Idempotent payment",
+        "currency": "USD",
+        "entries": [
+            {"account_id": debit.json()["id"], "direction": "debit", "amount": "50.00"},
+            {"account_id": credit.json()["id"], "direction": "credit", "amount": "50.00"},
+        ],
+    }
+
+    first = client.post("/api/v1/transactions", json=payload)
+    second = client.post("/api/v1/transactions", json=payload)
+
+    assert first.status_code == 201
+    assert second.status_code == 201
+    assert first.json()["id"] == second.json()["id"]
+
+
+def test_reject_reused_idempotency_key_with_different_payload(client: TestClient) -> None:
+    debit = client.post(
+        "/api/v1/accounts",
+        json={"name": "Conflict Cash", "account_type": "asset", "currency": "USD"},
+    )
+    credit = client.post(
+        "/api/v1/accounts",
+        json={"name": "Conflict Revenue", "account_type": "revenue", "currency": "USD"},
+    )
+
+    first = client.post(
+        "/api/v1/transactions",
+        json={
+            "reference": "PAY-IDEM-2",
+            "idempotency_key": "idem-key-0002",
+            "description": "First payment",
+            "currency": "USD",
+            "entries": [
+                {"account_id": debit.json()["id"], "direction": "debit", "amount": "50.00"},
+                {"account_id": credit.json()["id"], "direction": "credit", "amount": "50.00"},
+            ],
+        },
+    )
+    second = client.post(
+        "/api/v1/transactions",
+        json={
+            "reference": "PAY-IDEM-3",
+            "idempotency_key": "idem-key-0002",
+            "description": "Changed payment",
+            "currency": "USD",
+            "entries": [
+                {"account_id": debit.json()["id"], "direction": "debit", "amount": "55.00"},
+                {"account_id": credit.json()["id"], "direction": "credit", "amount": "55.00"},
+            ],
+        },
+    )
+
+    assert first.status_code == 201
+    assert second.status_code == 400
+    assert "different request" in second.json()["detail"]

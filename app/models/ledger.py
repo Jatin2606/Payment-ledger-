@@ -24,6 +24,8 @@ class LedgerTransaction(Base):
 
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=lambda: str(uuid.uuid4()))
     reference: Mapped[str] = mapped_column(String(100), unique=True, nullable=False)
+    idempotency_key: Mapped[str | None] = mapped_column(String(100), unique=True, nullable=True)
+    request_fingerprint: Mapped[str | None] = mapped_column(String(64), nullable=True)
     description: Mapped[str] = mapped_column(String(255), nullable=False)
     currency: Mapped[str] = mapped_column(String(3), nullable=False, default="USD")
     total_amount: Mapped[Decimal] = mapped_column(Numeric(12, 2), nullable=False)
@@ -57,4 +59,3 @@ class LedgerEntry(Base):
 
     transaction = relationship("LedgerTransaction", back_populates="entries")
     account = relationship("Account", back_populates="entries")
-

@@ -15,6 +15,7 @@ class TransactionEntryCreate(BaseModel):
 
 class TransactionCreate(BaseModel):
     reference: str = Field(min_length=3, max_length=100)
+    idempotency_key: str | None = Field(default=None, min_length=8, max_length=100)
     description: str = Field(min_length=3, max_length=255)
     currency: str = Field(default="USD", min_length=3, max_length=3)
     entries: list[TransactionEntryCreate] = Field(min_length=2)
@@ -41,6 +42,7 @@ class TransactionEntryRead(BaseModel):
 class TransactionListItem(BaseModel):
     id: UUID
     reference: str
+    idempotency_key: str | None
     description: str
     currency: str
     total_amount: Decimal
@@ -52,4 +54,3 @@ class TransactionListItem(BaseModel):
 
 class TransactionRead(TransactionListItem):
     entries: list[TransactionEntryRead]
-

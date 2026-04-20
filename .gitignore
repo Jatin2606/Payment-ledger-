@@ -10,4 +10,5 @@ build/
 *.pyo
 *.pyd
 *.sqlite3
-
+*.db
+*.egg-info/
