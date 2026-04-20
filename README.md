@@ -1,12 +1,12 @@
 # LedgerFlow
 
-A portfolio-ready payment ledger backend built with Python, FastAPI, SQLAlchemy, and PostgreSQL. LedgerFlow demonstrates backend system design, double-entry accounting logic, REST API development, financial transaction validation, Docker-based local setup, and automated testing.
+A payment ledger backend built with Python, FastAPI, SQLAlchemy, and PostgreSQL. LedgerFlow demonstrates backend system design, double-entry accounting logic, REST API development, financial transaction validation, Docker-based local setup, and automated testing.
 
 ## Overview
 
 LedgerFlow simulates the core of a payment ledger system used in fintech, wallet, or settlement platforms. Instead of storing only a final balance, it records every payment as a set of balanced debit and credit entries across accounts.
 
-This project allows you to:
+This project allows us to:
 
 - create and manage ledger accounts
 - post balanced payment transactions
@@ -18,14 +18,6 @@ This project allows you to:
 
 Payment systems require correctness, traceability, and strong business validation. This project shows how to build a backend that is not just CRUD-based, but designed around financial correctness.
 
-LedgerFlow is a strong portfolio project because it demonstrates:
-
-- backend engineering with Python
-- REST API design with FastAPI
-- relational database modeling with PostgreSQL
-- financial workflow validation
-- production-style local development with Docker
-- automated testing for critical business logic
 
 ## Tech Stack
 
