@@ -291,16 +291,6 @@ curl -X POST http://127.0.0.1:8000/api/v1/transactions \
 curl http://127.0.0.1:8000/api/v1/accounts/ACCOUNT_ID_1/balance
 ```
 
-## Interview Explanation
-
-You can describe the project like this:
-
-> I built LedgerFlow, a payment ledger backend in Python using FastAPI, SQLAlchemy, and PostgreSQL. I modeled a double-entry accounting system with accounts, transactions, and ledger entries, added PostgreSQL row-level locking and idempotency-key support for concurrency-safe posting, exposed REST APIs for ledger operations and balances, and benchmarked the transaction endpoint at up to 340 requests per second with 56 ms p99 latency in local load tests.
-
-## Resume Bullet
-
-- Built a concurrency-safe payment ledger backend in Python using FastAPI, SQLAlchemy, and PostgreSQL, implementing double-entry transaction posting, PostgreSQL row-level locking, idempotency-key protection, and benchmarked throughput up to `340 req/s` at `56 ms` p99 latency under `50` concurrent users.
-
 ## Future Improvements
 
 - JWT authentication and role-based access
@@ -310,9 +300,4 @@ You can describe the project like this:
 - deployment to AWS, Render, or Railway
 - audit logs and rate limiting
 
-## Author
 
-**Jatin Shivaprakash**
-
-- GitHub: [Jatin2606](https://github.com/Jatin2606)
-- LinkedIn: [jatin-shivaprakash](https://linkedin.com/in/jatin-shivaprakash)
