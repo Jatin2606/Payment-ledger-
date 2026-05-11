@@ -6,7 +6,7 @@ A payment ledger backend built with Python, FastAPI, SQLAlchemy, and PostgreSQL.
 
 LedgerFlow simulates the core of a payment ledger system used in fintech, wallet, or settlement platforms. Instead of storing only a final balance, it records every payment as a balanced set of debit and credit entries across accounts.
 
-This project allows you to:
+This project allows us to:
 
 - create and manage ledger accounts
 - post balanced payment transactions
